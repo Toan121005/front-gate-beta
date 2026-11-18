@@ -1,0 +1,47 @@
+[
+  {
+    "id": "pad-thai",
+    "category": "stir-fried",
+    "name_en": "Pad Thai",
+    "name_th": "ผัดไทย",
+    "desc_en": "Stir-fried rice noodles with a balance of sweet, sour and savory flavors.",
+    "desc_th": "เส้นเล็กผัดแบบไทย รสกลมกล่อมทั้งหวาน เปรี้ยว และเค็ม",
+    "status": "draft"
+  },
+  {
+    "id": "pad-kra-pao",
+    "category": "stir-fried",
+    "name_en": "Pad Kra Pao",
+    "name_th": "ผัดกะเพรา",
+    "desc_en": "Spicy stir-fried meat with holy basil, served over rice.",
+    "desc_th": "เนื้อสัตว์ผัดใบกะเพรารสเผ็ด เสิร์ฟพร้อมข้าวสวย",
+    "status": "draft"
+  },
+  {
+    "id": "tom-yum-goong",
+    "category": "soup",
+    "name_en": "Tom Yum Goong",
+    "name_th": "ต้มยำกุ้ง",
+    "desc_en": "Hot and sour soup with shrimp.",
+    "desc_th": "ซุปกุ้งรสเปรี้ยวเผ็ด",
+    "status": "draft"
+  },
+  {
+    "id": "khao-pad",
+    "category": "stir-fried",
+    "name_en": "Khao Pad",
+    "name_th": "ข้าวผัด",
+    "desc_en": "Thai fried rice with egg and fresh sides.",
+    "desc_th": "ข้าวผัดไทยกับไข่ และเครื่องเคียงสด",
+    "status": "draft"
+  },
+  {
+    "id": "som-tum",
+    "category": "salad",
+    "name_en": "Som Tum",
+    "name_th": "ส้มตำ",
+    "desc_en": "Pounded green papaya salad with a sour, spicy and sweet taste.",
+    "desc_th": "ตำมะละกอดิบ รสเปรี้ยว เผ็ด หวาน",
+    "status": "draft"
+  }
+]
