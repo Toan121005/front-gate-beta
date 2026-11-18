@@ -2,7 +2,9 @@
 const DISHES_URL = "data/dishes.json";
 const dishListEl = document.getElementById("dish-list");
 const searchInputEl = document.getElementById("dish-search");
+const filterButtons = document.querySelectorAll("[data-category]");
 let currentQuery = "";
+let currentCategory = "all";
 
 let dishes = [];        // toàn bộ món sau khi tải
 let currentLang = "en"; // C3 sẽ đổi giá trị này
@@ -42,12 +44,15 @@ function applyFilters() {
   const query = currentQuery.trim().toLowerCase();
 
   const result = dishes.filter((dish) => {
+    const matchesCategory =
+      currentCategory === "all" || dish.category === currentCategory;
+
     const text = (
       dish.name_en + " " + dish.name_th + " " +
       dish.desc_en + " " + dish.desc_th + " " +
       dish.category
     ).toLowerCase();
-    return text.includes(query);
+    return matchesCategory && text.includes(query);
   });
 
   renderDishes(result);
@@ -56,6 +61,18 @@ function applyFilters() {
 searchInputEl.addEventListener("input", (event) => {
   currentQuery = event.target.value;
   applyFilters();
+});
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    currentCategory = button.dataset.category;
+
+    filterButtons.forEach((b) => {
+      b.setAttribute("aria-pressed", String(b === button));
+    });
+
+    applyFilters();
+  });
 });
 
 loadDishes();

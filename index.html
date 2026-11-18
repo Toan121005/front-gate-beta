@@ -65,6 +65,26 @@
         >
       </div>
 
+      <div role="group" aria-label="Filter dishes by category"
+           class="flex flex-wrap justify-center gap-2 mb-8">
+        <button type="button" data-category="all" aria-pressed="true"
+          class="px-4 py-2 rounded border border-gray-400 bg-white text-gray-800 aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
+          All
+        </button>
+        <button type="button" data-category="stir-fried" aria-pressed="false"
+          class="px-4 py-2 rounded border border-gray-400 bg-white text-gray-800 aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
+          Stir-fried
+        </button>
+        <button type="button" data-category="soup" aria-pressed="false"
+          class="px-4 py-2 rounded border border-gray-400 bg-white text-gray-800 aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
+          Soup
+        </button>
+        <button type="button" data-category="salad" aria-pressed="false"
+          class="px-4 py-2 rounded border border-gray-400 bg-white text-gray-800 aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
+          Salad
+        </button>
+      </div>
+
       <!-- JavaScript will render all five dish cards here -->
       <div id="dish-list" class="grid md:grid-cols-2 gap-6"></div>
     </section>
