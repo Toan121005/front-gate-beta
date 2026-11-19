@@ -17,6 +17,7 @@ let loadState = "loading";
 const TEXT = {
   en: {
     page_title: "Front Gate – Thai Food Heritage",
+    skip: "Skip to main content",
     nav_dishes: "Dishes",
     nav_story: "Our Story",
     nav_visit: "Visit",
@@ -46,6 +47,7 @@ const TEXT = {
   },
   th: {
     page_title: "Front Gate – มรดกอาหารไทย",
+    skip: "ข้ามไปยังเนื้อหาหลัก",
     nav_dishes: "เมนูอาหาร",
     nav_story: "เรื่องราวของเรา",
     nav_visit: "มาเยี่ยมเรา",
@@ -155,8 +157,9 @@ function applyLanguage() {
   else showLoading();
 }
 
-async function loadDishes() {
+async function loadDishes(fromRetry = false) {
   showLoading();
+  if (fromRetry) statusEl.focus();
   try {
     const response = await fetch(DISHES_URL);
     if (!response.ok) {
@@ -168,6 +171,7 @@ async function loadDishes() {
   } catch (error) {
     console.error("Could not load dishes:", error);
     showError();
+    if (fromRetry) retryBtn.focus();
   } finally {
     dishListEl.removeAttribute("aria-busy");
   }
@@ -195,6 +199,6 @@ langButtons.forEach((button) => {
   });
 });
 
-retryBtn.addEventListener("click", loadDishes);
+retryBtn.addEventListener("click", () => loadDishes(true));
 
 loadDishes();

@@ -17,3 +17,37 @@
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation-duration: 4s; }
 }
+
+/* Visible focus ring: two rings (white + blue) so it shows on any background */
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* Skip link: hidden above the screen until it gets focus */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: #111827;
+  color: #ffffff;
+  border-radius: 0.25rem;
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Elements that only receive focus from code should not show a ring */
+main:focus,
+#dish-status:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Sticky header must not hide the element that gets focus */
+html {
+  scroll-padding-top: 4.5rem;
+}
