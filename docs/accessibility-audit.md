@@ -1,0 +1,81 @@
+# Accessibility audit: BEFORE fixes
+
+Project: Front Gate Restaurant: Thai Food Heritage Website
+Author: Nguyen Huu Toan (202400268)
+Date measured: 19 Nov 2026
+Page tested: `http://127.0.0.1:5500/index.html` (Live Server, Chrome)
+
+## 1. Tools and method
+
+| Tool / method | Version / setting | What it checks |
+|---|---|---|
+| Lighthouse (Chrome DevTools) | Navigation mode, Desktop and Mobile, simulated throttling | Automated accessibility, performance, SEO, best practices |
+| axe DevTools | axe-core 4.13.0, WCAG 2.1 AA | Automated WCAG rules, guided and manual checks |
+| Manual keyboard test | Tab, Shift+Tab, Enter, Space only, no mouse | Tab order, focus visibility, focus after actions |
+
+Pages states scanned: normal (5 dishes), empty (search `xyz`), error (wrong JSON path, then restored).
+
+Raw reports are saved in `docs/screenshots/` (`lighthouse-before-desktop_html.html`, `lighthouse-before-mobile_html.html`, axe screenshots).
+
+## 2. Automated results (before)
+
+| Tool | State | Accessibility result |
+|---|---|---|
+| Lighthouse | Desktop | 100 |
+| Lighthouse | Mobile | 100 |
+| axe DevTools | Normal | 0 issues (Automatic 0, Guided 0, Manual 0) |
+| axe DevTools | Empty | 0 issues |
+| axe DevTools | Error | 0 issues |
+
+Note: automated tools find only part of all accessibility problems, so a score of 100 does not prove the page is fully accessible. The manual checks below cover the rest.
+
+## 3. Results by area
+
+| Area | Method | Result before fixes |
+|---|---|---|
+| Keyboard use | Manual Tab test | Navigation links, search box and the 4 filter buttons can be reached and used with Tab, Enter and Space. No keyboard trap found. |
+| Colour contrast | Lighthouse `color-contrast`, axe | Passed in automated checks. Grey text on grey background (`text-gray-600` on `bg-gray-100`) to be checked again with a contrast checker. |
+| Image text | Code review, Lighthouse `image-alt` | `about-us3.jpg` has an `alt` text and passed the automated check. The alt text still needs to be confirmed against the real photo (is it really the family kitchen?). |
+| Form labels | Lighthouse `label`, axe | The search box has a `<label for="dish-search">`. Passed. |
+
+## 4. Findings
+
+| # | Finding | Found by | Area | Severity |
+|---|---|---|---|---|
+| 1 | No "Skip to main content" link: keyboard users must Tab through the whole header on every visit. | Code review, keyboard test | Keyboard | Medium |
+| 2 | After clicking "Try again" the error box is hidden, so the focused button disappears and keyboard focus is lost. Focus should move to a meaningful element. | Keyboard test (expected from code, confirm) | Keyboard | High |
+| 3 | Focus outline relies on the browser default and is not styled; visibility on red and white buttons should be improved with `:focus-visible`. | Keyboard test | Keyboard | Medium |
+| 4 | `alt` text of `about-us3.jpg` is not yet confirmed with the restaurant. | Code review | Image text | Low |
+
+Other findings from Lighthouse (not accessibility, but real and measured):
+
+| # | Finding | Evidence |
+|---|---|---|
+| 5 | `about-us3.jpg` is about 3.17 MB but is displayed at about 380 x 256 px. It is the LCP element: LCP 18.0 s on mobile (simulated). | Lighthouse mobile |
+| 6 | Missing `<meta name="description">` (SEO 91). | Lighthouse |
+| 7 | `favicon.ico` returns 404 (Best Practices 92). | Lighthouse console |
+| 8 | Chrome extensions affected the first measurement. Re-test in Incognito before using the numbers as the official baseline. | Lighthouse warning |
+
+Lighthouse scores before fixes: Performance 46 (desktop) and 63 (mobile); Best Practices 92; SEO 91.
+
+## 5. Planned fixes
+
+| Finding | Planned fix | Commit |
+|---|---|---|
+| 1 | Add skip link to `#main` | C8 |
+| 2 | After retry, move focus to the status area or first result | C8 |
+| 3 | Add visible `:focus-visible` outline in `src/style.css` | C8 |
+| 4, contrast | Confirm alt text with the restaurant; darken grey text if checker fails | C9, C10 |
+| 5 | Compress and resize image, add `width`, `height`, `loading="lazy"` | C12 |
+| 6, 7 | Add meta description and favicon | C10 |
+
+## 6. After fixes
+
+To be filled after C10 and C12 (same tools, same method, Incognito):
+
+| Tool | Before | After |
+|---|---|---|
+| Lighthouse Accessibility (desktop / mobile) | 100 / 100 | |
+| axe issues (normal / empty / error) | 0 / 0 / 0 | |
+| Keyboard findings 1 to 3 | Open | |
+| Lighthouse Performance (desktop / mobile) | 46 / 63 | |
