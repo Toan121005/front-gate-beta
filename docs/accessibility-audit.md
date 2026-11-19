@@ -34,7 +34,7 @@ Note: automated tools find only part of all accessibility problems, so a score o
 | Area | Method | Result before fixes |
 |---|---|---|
 | Keyboard use | Manual Tab test | Navigation links, search box and the 4 filter buttons can be reached and used with Tab, Enter and Space. No keyboard trap found. |
-| Colour contrast | Lighthouse `color-contrast`, axe | Passed in automated checks. Grey text on grey background (`text-gray-600` on `bg-gray-100`) to be checked again with a contrast checker. |
+| Colour contrast | Lighthouse `color-contrast`, axe, WebAIM Contrast Checker | Body text passed. Search and button borders, and the default search placeholder, failed manual contrast checks; see findings 9 and 10. |
 | Image text | Code review, Lighthouse `image-alt` | `about-us3.jpg` has an `alt` text and passed the automated check. The alt text still needs to be confirmed against the real photo (is it really the family kitchen?). |
 | Form labels | Lighthouse `label`, axe | The search box has a `<label for="dish-search">`. Passed. |
 
@@ -46,6 +46,8 @@ Note: automated tools find only part of all accessibility problems, so a score o
 | 2 | After clicking "Try again" the error box is hidden, so the focused button disappears and keyboard focus is lost. Focus should move to a meaningful element. | Keyboard test (expected from code, confirm) | Keyboard | High |
 | 3 | Focus outline relies on the browser default and is not styled; visibility on red and white buttons should be improved with `:focus-visible`. | Keyboard test | Keyboard | Medium |
 | 4 | `alt` text of `about-us3.jpg` is not yet confirmed with the restaurant. | Code review | Image text | Low |
+| 9 | Border of search box and buttons (`border-gray-400`, #9ca3af) has 2.42:1 contrast against the page background; WCAG 1.4.11 needs 3:1. Not detected by Lighthouse or axe. | Manual check with WebAIM Contrast Checker | Colour contrast | Medium |
+| 10 | Tailwind default placeholder colour (#9ca3af) is 2.53:1 on white. Confirmed in DevTools computed styles. | DevTools computed style | Colour contrast | Low |
 
 Other findings from Lighthouse (not accessibility, but real and measured):
 
@@ -68,6 +70,8 @@ Lighthouse scores before fixes: Performance 46 (desktop) and 63 (mobile); Best P
 | 4, contrast | Confirm alt text with the restaurant; darken grey text if checker fails | C9, C10 |
 | 5 | Compress and resize image, add `width`, `height`, `loading="lazy"` | C12 |
 | 6, 7 | Add meta description and favicon | C10 |
+| 9 | Change search and button borders to `border-gray-500` | Done (C9) |
+| 10 | Set the search placeholder to `text-gray-600` | Done (C9) |
 
 ## 6. After fixes
 
@@ -79,3 +83,20 @@ To be filled after C10 and C12 (same tools, same method, Incognito):
 | axe issues (normal / empty / error) | 0 / 0 / 0 | |
 | Keyboard findings 1 to 3 | Open | |
 | Lighthouse Performance (desktop / mobile) | 46 / 63 | |
+
+## Colour contrast: before vs after (C9)
+
+| Element | Before | After |
+|---|---|---|
+| Input and button borders | #9ca3af, 2.42:1 | #6b7280, 4.62:1 |
+| Placeholder | #9ca3af, 2.53:1 | #4b5563, 7.55:1 |
+| Body text, headings, buttons, footer | 4.62:1 to 17.74:1, all passed | unchanged |
+
+Method: WebAIM Contrast Checker (reported ratios), Lighthouse, axe-core 4.10.3, and DevTools computed styles. Axe reported 0 violations (43 passes) in the normal state.
+
+## Form labels
+
+The only text input (search) has a visible `<label for="dish-search">`. Clicking the label
+focuses the input, whose accessible name is "Search dishes". Language and category buttons
+have visible text; their groups have accessible names. The search label changes to
+"ค้นหาเมนู" in Thai; the placeholder is not used as the label. No issues found.
