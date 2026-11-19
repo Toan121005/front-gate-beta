@@ -3,18 +3,18 @@ const DISHES_URL = "data/dishes.json";
 const dishListEl = document.getElementById("dish-list");
 const searchInputEl = document.getElementById("dish-search");
 const filterButtons = document.querySelectorAll("[data-category]");
+const statusEl = document.getElementById("dish-status");
+const errorBoxEl = document.getElementById("dish-error");
+const errorMsgEl = document.getElementById("dish-error-msg");
+const retryBtn = document.getElementById("retry-btn");
+
+let dishes = [];
+let currentLang = "en"; // C3 sẽ đổi giá trị này
 let currentQuery = "";
 let currentCategory = "all";
-
-let dishes = [];        // toàn bộ món sau khi tải
-let currentLang = "en"; // C3 sẽ đổi giá trị này
+let loadState = "loading";
 
 function renderDishes(list) {
-  if (list.length === 0) {
-    dishListEl.innerHTML = "<p>No dishes found.</p>";
-    return;
-  }
-
   dishListEl.innerHTML = list
     .map(
       (dish) => `
@@ -26,21 +26,9 @@ function renderDishes(list) {
     .join("");
 }
 
-async function loadDishes() {
-  try {
-    const response = await fetch(DISHES_URL);
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-    dishes = await response.json();
-    applyFilters();
-  } catch (error) {
-    console.error("Could not load dishes:", error);
-    dishListEl.innerHTML = "<p>Could not load dishes.</p>";
-  }
-}
-
 function applyFilters() {
+  if (loadState !== "ready") return;
+
   const query = currentQuery.trim().toLowerCase();
 
   const result = dishes.filter((dish) => {
@@ -56,6 +44,43 @@ function applyFilters() {
   });
 
   renderDishes(result);
+
+  if (result.length === 0) {
+    statusEl.textContent =
+      "No dishes found. Try a different word or choose All.";
+  } else {
+    statusEl.textContent =
+      "Showing " + result.length + " of " + dishes.length + " dishes";
+  }
+}
+
+async function loadDishes() {
+  loadState = "loading";
+  errorBoxEl.hidden = true;
+  errorMsgEl.textContent = "";
+  dishListEl.innerHTML = "";
+  dishListEl.setAttribute("aria-busy", "true");
+  statusEl.innerHTML =
+    '<div class="spinner" aria-hidden="true"></div><p>Loading dishes…</p>';
+
+  try {
+    const response = await fetch(DISHES_URL);
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+    dishes = await response.json();
+    loadState = "ready";
+    applyFilters();
+  } catch (error) {
+    console.error("Could not load dishes:", error);
+    loadState = "error";
+    statusEl.textContent = "";
+    errorMsgEl.textContent =
+      "Sorry, we could not load the dishes. Please check your connection and try again.";
+    errorBoxEl.hidden = false;
+  } finally {
+    dishListEl.removeAttribute("aria-busy");
+  }
 }
 
 searchInputEl.addEventListener("input", (event) => {
@@ -74,5 +99,7 @@ filterButtons.forEach((button) => {
     applyFilters();
   });
 });
+
+retryBtn.addEventListener("click", loadDishes);
 
 loadDishes();
