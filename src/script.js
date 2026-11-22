@@ -17,6 +17,7 @@ let loadState = "loading";
 const TEXT = {
   en: {
     page_title: "Front Gate – Thai Food Heritage",
+    meta_description: "Discover five traditional Thai dishes and the family food heritage of Front Gate Restaurant near AIU in Muak Lek.",
     skip: "Skip to main content",
     nav_dishes: "Dishes",
     nav_story: "Our Story",
@@ -47,6 +48,7 @@ const TEXT = {
   },
   th: {
     page_title: "Front Gate – มรดกอาหารไทย",
+    meta_description: "ค้นพบห้าเมนูอาหารไทยดั้งเดิมและมรดกอาหารของครอบครัวจากร้าน Front Gate ใกล้มหาวิทยาลัย AIU ในมวกเหล็ก",
     skip: "ข้ามไปยังเนื้อหาหลัก",
     nav_dishes: "เมนูอาหาร",
     nav_story: "เรื่องราวของเรา",
@@ -85,9 +87,19 @@ function renderDishes(list) {
   dishListEl.innerHTML = list
     .map(
       (dish) => `
-      <article class="bg-white p-6 rounded-lg shadow border border-gray-100">
-        <h3 class="text-xl font-bold text-red-600">${dish["name_" + currentLang]}</h3>
-        <p class="mt-2 text-gray-600">${dish["desc_" + currentLang]}</p>
+      <article class="dish-card bg-white rounded-lg shadow border border-gray-100 overflow-hidden">
+        <img
+          src="${dish.image}"
+          alt="${dish["alt_" + currentLang]}"
+          class="dish-image w-full h-52 object-cover"
+          loading="lazy"
+          width="${dish.width}"
+          height="${dish.height}"
+        >
+        <div class="p-5">
+          <h3 class="dish-name text-xl font-bold text-red-600">${dish["name_" + currentLang]}</h3>
+          <p class="dish-description mt-2 text-gray-600 leading-relaxed">${dish["desc_" + currentLang]}</p>
+        </div>
       </article>`
     )
     .join("");
@@ -134,6 +146,8 @@ function showError() {
 function applyLanguage() {
   document.documentElement.lang = currentLang;
   document.title = t("page_title");
+  const metaDescription = document.querySelector('meta[name="description"]');
+  if (metaDescription) metaDescription.content = t("meta_description");
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.textContent = t(el.dataset.i18n);

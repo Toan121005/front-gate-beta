@@ -1,3 +1,36 @@
+/* Thai and English typography */
+body,
+button,
+input {
+  font-family: "Nunito", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html[lang="th"] body {
+  font-family: "Noto Sans Thai", "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.7;
+}
+
+.dish-card {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.dish-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(31, 41, 55, 0.12);
+}
+
+.dish-image {
+  background: #f3f4f6;
+}
+
+.dish-name {
+  letter-spacing: 0.01em;
+}
+
+.dish-description {
+  font-size: 0.98rem;
+}
+
 /* Loading spinner */
 .spinner {
   width: 2rem;

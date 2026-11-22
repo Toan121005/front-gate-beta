@@ -6,6 +6,11 @@
     "name_th": "ผัดไทย",
     "desc_en": "Stir-fried rice noodles with a balance of sweet, sour and savory flavors.",
     "desc_th": "เส้นเล็กผัดแบบไทย รสกลมกล่อมทั้งหวาน เปรี้ยว และเค็ม",
+    "image": "Food/padThai.jpg",
+    "width": 1284,
+    "height": 1598,
+    "alt_en": "Pad Thai rice noodles served on a plate",
+    "alt_th": "อาหารผัดไทยเส้นก๋วยเตี๋ยวเสิร์ฟบนจาน",
     "status": "draft"
   },
   {
@@ -15,6 +20,11 @@
     "name_th": "ผัดกะเพรา",
     "desc_en": "Spicy stir-fried meat with holy basil, served over rice.",
     "desc_th": "เนื้อสัตว์ผัดใบกะเพรารสเผ็ด เสิร์ฟพร้อมข้าวสวย",
+    "image": "Food/PadKraPao.jpg",
+    "width": 1284,
+    "height": 1541,
+    "alt_en": "Spicy Pad Kra Pao with holy basil served with rice",
+    "alt_th": "ผัดกะเพรารสเผ็ดพร้อมใบกะเพราและข้าวสวย",
     "status": "draft"
   },
   {
@@ -24,6 +34,11 @@
     "name_th": "ต้มยำกุ้ง",
     "desc_en": "Hot and sour soup with shrimp.",
     "desc_th": "ซุปกุ้งรสเปรี้ยวเผ็ด",
+    "image": "Food/TomYum.jpg",
+    "width": 900,
+    "height": 1200,
+    "alt_en": "Tom Yum Goong hot and sour shrimp soup",
+    "alt_th": "ต้มยำกุ้งซุปรสเปรี้ยวเผ็ด",
     "status": "draft"
   },
   {
@@ -33,6 +48,11 @@
     "name_th": "ข้าวผัด",
     "desc_en": "Thai fried rice with egg and fresh sides.",
     "desc_th": "ข้าวผัดไทยกับไข่ และเครื่องเคียงสด",
+    "image": "Food/KhaoPad.jpg",
+    "width": 1284,
+    "height": 1653,
+    "alt_en": "Thai Khao Pad fried rice with egg",
+    "alt_th": "ข้าวผัดไทยพร้อมไข่",
     "status": "draft"
   },
   {
@@ -42,6 +62,11 @@
     "name_th": "ส้มตำ",
     "desc_en": "Pounded green papaya salad with a sour, spicy and sweet taste.",
     "desc_th": "ตำมะละกอดิบ รสเปรี้ยว เผ็ด หวาน",
+    "image": "Food/SomTum.jpg",
+    "width": 1284,
+    "height": 1685,
+    "alt_en": "Som Tum green papaya salad",
+    "alt_th": "ส้มตำหรือสลัดมะละกอแบบไทย",
     "status": "draft"
   }
 ]
