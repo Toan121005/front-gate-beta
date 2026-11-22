@@ -79,10 +79,30 @@ To be filled after C10 and C12 (same tools, same method, Incognito):
 
 | Tool | Before | After |
 |---|---|---|
-| Lighthouse Accessibility (desktop / mobile) | 100 / 100 | |
-| axe issues (normal / empty / error) | 0 / 0 / 0 | |
-| Keyboard findings 1 to 3 | Open | |
-| Lighthouse Performance (desktop / mobile) | 46 / 63 | |
+| Lighthouse Accessibility (desktop / mobile) | 100 / 100 | 100 / 100 |
+| axe issues (normal / empty / error) | 0 / 0 / 0 | 0 / 0 / 0 |
+| Keyboard findings 1 to 3 | Open | Closed: skip link, focus-visible, and retry focus behavior are implemented |
+| Lighthouse Performance (desktop / mobile) | 46 / 63 | 91 / 95 |
+| Lighthouse Best Practices (desktop / mobile) | 92 / 92 | 100 / 100 |
+| Lighthouse SEO (desktop / mobile) | 91 / 91 | 100 / 100 |
+
+Date re-measured: 22 Nov 2026
+Method: Lighthouse 13.6.0 with Chrome headless and `--incognito`; axe-core 4.14.1
+through the CLI and axe-core 4.10.3 through Playwright for normal, empty, and error states.
+Raw reports: `docs/screenshot/lighthouse-after-desktop.report.html`,
+`docs/screenshot/lighthouse-after-desktop.report.json`,
+`docs/screenshot/lighthouse-after-mobile.report.html`, and
+`docs/screenshot/lighthouse-after-mobile.report.json`.
+
+## Image, metadata and favicon checks
+
+| Item | Before | After |
+|---|---|---|
+| Meta description | Missing | Added and translated dynamically for EN/TH |
+| Favicon | 404 for `favicon.ico` | Added `favicon.svg` and `<link rel="icon">` |
+| Dish image alt text | Names only or missing equivalent context | Accurate English and Thai descriptions for all five dishes |
+| Story image alt text | English description | Translated for Thai with `data-i18n-alt` |
+| Large images | 3.17 MB story image; 3.40 MB Tom Yum image | Story 241 KB at 1200 x 900; Tom Yum 190 KB at 900 x 1200 |
 
 ## Colour contrast: before vs after (C9)
 
