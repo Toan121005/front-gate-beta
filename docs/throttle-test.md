@@ -1,4 +1,4 @@
-# Throttled-connection test: BEFORE optimisation
+# throttled-connection test, baseline measurements
 
 Date: 23 Nov 2026
 Code measured: commit `(run: git log -1 --oneline, paste the hash here)`
