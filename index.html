@@ -8,44 +8,81 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Front Gate – Thai Food Heritage</title>
 
-  <!-- Tailwind CSS CDN for fast styling without a separate CSS file -->
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="src/style.css">
 </head>
 
 <body class="bg-gray-50 text-gray-800 font-sans">
-  <a href="#main" data-i18n="skip" class="skip-link">Skip to main content</a>
 
-  <!-- 1. HEADER: Top navigation bar -->
+  <a href="#main" data-i18n="skip" class="skip-link">
+    Skip to main content
+  </a>
+
+  <!-- HEADER -->
   <header class="bg-white shadow-sm sticky top-0 z-50">
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-2">
-      <a href="#" class="text-xl font-bold text-red-600">Front Gate</a>
+
+      <a href="#" class="text-xl font-bold text-red-600">
+        Front Gate
+      </a>
 
       <div class="flex flex-wrap items-center gap-4">
+
+        <!-- Navigation -->
         <nav class="space-x-6 text-sm font-medium">
-          <a href="#dishes" data-i18n="nav_dishes" class="hover:text-red-600">Dishes</a>
-          <a href="#story" data-i18n="nav_story" class="hover:text-red-600">Our Story</a>
-          <a href="#visit" data-i18n="nav_visit" class="hover:text-red-600">Visit</a>
+          <a href="#dishes" data-i18n="nav_dishes" class="hover:text-red-600">
+            Dishes
+          </a>
+
+          <a href="#story" data-i18n="nav_story" class="hover:text-red-600">
+            Our Story
+          </a>
+
+          <a href="#visit" data-i18n="nav_visit" class="hover:text-red-600">
+            Contact
+          </a>
         </nav>
+
+        <!-- Language Switcher -->
         <div role="group" aria-label="Language / ภาษา" class="flex gap-1">
-          <button type="button" data-lang="en" lang="en" aria-pressed="true"
-            class="px-3 py-1 rounded border border-gray-500 bg-white text-gray-800 text-sm aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">EN</button>
-          <button type="button" data-lang="th" lang="th" aria-pressed="false"
-            class="px-3 py-1 rounded border border-gray-500 bg-white text-gray-800 text-sm aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">ไทย</button>
+
+          <button
+            type="button"
+            data-lang="en"
+            lang="en"
+            aria-pressed="true"
+            class="px-3 py-1 rounded border border-gray-500 bg-white text-gray-800 text-sm aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
+            EN
+          </button>
+
+          <button
+            type="button"
+            data-lang="th"
+            lang="th"
+            aria-pressed="false"
+            class="px-3 py-1 rounded border border-gray-500 bg-white text-gray-800 text-sm aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
+            ไทย
+          </button>
+
         </div>
       </div>
     </div>
   </header>
 
-  <!-- 2. MAIN CONTENT -->
+  <!-- MAIN CONTENT -->
   <main id="main" tabindex="-1">
 
-    <!-- Hero Section: Main banner -->
+    <!-- HERO SECTION -->
     <section class="bg-green-800 text-white py-16 text-center">
       <div class="max-w-3xl mx-auto px-4">
+
         <h1 data-i18n="hero_title" class="text-3xl md:text-4xl font-bold mb-4">
           Muak Lek Traditional Thai Food
         </h1>
@@ -54,73 +91,130 @@
           Five signature dishes and stories from the family restaurant near the university gate.
         </p>
 
-        <a href="#dishes" data-i18n="hero_cta"
-           class="bg-yellow-400 text-gray-900 px-6 py-3 rounded font-semibold hover:bg-yellow-300">
+        <a
+          href="#dishes"
+          data-i18n="hero_cta"
+          class="bg-yellow-400 text-gray-900 px-6 py-3 rounded font-semibold hover:bg-yellow-300">
           View Menu
         </a>
+
       </div>
     </section>
 
-    <!-- Dishes Section: List of dishes -->
+    <!-- DISHES SECTION -->
     <section id="dishes" class="py-16 max-w-5xl mx-auto px-4">
+
       <h2 data-i18n="dishes_title" class="text-2xl font-bold mb-6 text-center">
         Five Core Dishes
       </h2>
 
+      <!-- Search -->
       <div class="max-w-md mx-auto mb-8">
-        <label for="dish-search" data-i18n="search_label" class="block text-sm font-medium text-gray-700 mb-1">
+
+        <label
+          for="dish-search"
+          data-i18n="search_label"
+          class="block text-sm font-medium text-gray-700 mb-1">
           Search dishes
         </label>
+
         <input
           id="dish-search"
           type="search"
           autocomplete="off"
           placeholder="e.g. Pad Thai, ผัดไทย, soup"
           data-i18n-placeholder="search_placeholder"
-          class="w-full border border-gray-500 rounded px-3 py-2 placeholder:text-gray-600"
-        >
+          class="w-full border border-gray-500 rounded px-3 py-2 placeholder:text-gray-600">
+
       </div>
 
-      <div role="group" aria-label="Filter dishes by category" data-i18n-label="filter_label"
-           class="flex flex-wrap justify-center gap-2 mb-8">
-        <button type="button" data-category="all" data-i18n="cat_all" aria-pressed="true"
+      <!-- Category Filters -->
+      <div
+        role="group"
+        aria-label="Filter dishes by category"
+        data-i18n-label="filter_label"
+        class="flex flex-wrap justify-center gap-2 mb-8">
+
+        <button
+          type="button"
+          data-category="all"
+          data-i18n="cat_all"
+          aria-pressed="true"
           class="px-4 py-2 rounded border border-gray-500 bg-white text-gray-800 aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
           All
         </button>
-        <button type="button" data-category="stir-fried" data-i18n="cat_stir-fried" aria-pressed="false"
+
+        <button
+          type="button"
+          data-category="stir-fried"
+          data-i18n="cat_stir-fried"
+          aria-pressed="false"
           class="px-4 py-2 rounded border border-gray-500 bg-white text-gray-800 aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
           Stir-fried
         </button>
-        <button type="button" data-category="soup" data-i18n="cat_soup" aria-pressed="false"
+
+        <button
+          type="button"
+          data-category="soup"
+          data-i18n="cat_soup"
+          aria-pressed="false"
           class="px-4 py-2 rounded border border-gray-500 bg-white text-gray-800 aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
           Soup
         </button>
-        <button type="button" data-category="salad" data-i18n="cat_salad" aria-pressed="false"
+
+        <button
+          type="button"
+          data-category="salad"
+          data-i18n="cat_salad"
+          aria-pressed="false"
           class="px-4 py-2 rounded border border-gray-500 bg-white text-gray-800 aria-pressed:bg-red-700 aria-pressed:text-white aria-pressed:border-red-700">
           Salad
         </button>
+
       </div>
 
-      <!-- Loading / empty / count messages -->
-      <div id="dish-status" role="status" aria-live="polite" tabindex="-1"
-           class="text-center text-sm text-gray-700 mb-6 min-h-[1.5rem]"></div>
+      <!-- Status -->
+      <div
+        id="dish-status"
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+        class="text-center text-sm text-gray-700 mb-6 min-h-[1.5rem]">
+      </div>
 
-      <!-- Error box with retry -->
-      <div id="dish-error" hidden
-           class="max-w-md mx-auto mb-6 p-4 border border-red-700 bg-red-50 rounded text-center">
-        <p id="dish-error-msg" role="alert" class="text-red-800 font-medium"></p>
-        <button id="retry-btn" type="button" data-i18n="retry"
-                class="mt-3 px-4 py-2 rounded bg-red-700 text-white">
+      <!-- Error -->
+      <div
+        id="dish-error"
+        hidden
+        class="max-w-md mx-auto mb-6 p-4 border border-red-700 bg-red-50 rounded text-center">
+
+        <p
+          id="dish-error-msg"
+          role="alert"
+          class="text-red-800 font-medium">
+        </p>
+
+        <button
+          id="retry-btn"
+          type="button"
+          data-i18n="retry"
+          class="mt-3 px-4 py-2 rounded bg-red-700 text-white">
           Try again
         </button>
+
       </div>
 
-      <!-- JavaScript will render all five dish cards here -->
-      <div id="dish-list" class="grid md:grid-cols-2 gap-6"></div>
+      <!-- Dish Cards -->
+      <div
+        id="dish-list"
+        class="grid md:grid-cols-2 gap-6">
+      </div>
+
     </section>
 
-    <!-- Our Story Section: Family background & heritage -->
+    <!-- OUR STORY SECTION -->
     <section id="story" class="bg-white py-16 border-t border-gray-100">
+
       <div class="max-w-5xl mx-auto px-4 grid md:grid-cols-2 gap-8 items-center">
 
         <img
@@ -129,12 +223,13 @@
           data-i18n-alt="story_alt"
           class="w-full h-64 object-cover rounded-lg"
           width="1200"
-          height="900"
-        >
+          height="900">
 
-        <!-- Story text -->
         <div>
-          <h2 data-i18n="story_title" class="text-2xl font-bold mb-4">Our Story</h2>
+
+          <h2 data-i18n="story_title" class="text-2xl font-bold mb-4">
+            Our Story
+          </h2>
 
           <p data-i18n="story_p1" class="text-gray-600 leading-relaxed mb-4">
             For over 35 years, our family has cooked traditional Thai dishes right outside the university front gate.
@@ -144,28 +239,105 @@
           <p data-i18n="story_p2" class="text-gray-600 leading-relaxed">
             Every dish is prepared fresh using local ingredients from Muak Lek to give students and visitors a taste of home.
           </p>
+
         </div>
       </div>
     </section>
 
-    <!-- Visit Section: Location information -->
-    <section id="visit" class="bg-gray-100 py-12">
+    <!-- VISIT & CONTACT SECTION -->
+    <section id="visit" class="bg-gray-100 py-16">
+
       <div class="max-w-5xl mx-auto px-4 text-center">
-        <h2 data-i18n="visit_title" class="text-2xl font-bold mb-2">
+
+        <h2
+          data-i18n="visit_title"
+          class="text-2xl md:text-3xl font-bold mb-3">
           Visit the Restaurant
         </h2>
 
-        <p data-i18n="visit_text" class="text-gray-700">
-          Location: Near AIU Gate, Muak Lek, Saraburi.
+        <p
+          data-i18n="visit_text"
+          class="text-gray-700 mb-10">
+          We welcome you to visit Front Gate Restaurant near AIU Gate, Muak Lek, Saraburi.
         </p>
+
+        <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+
+          <!-- ADDRESS CARD -->
+          <div class="bg-white rounded-xl shadow-sm p-8">
+
+            <div class="text-4xl mb-4" aria-hidden="true">
+              📍
+            </div>
+
+            <h3
+              data-i18n="address_title"
+              class="text-xl font-bold mb-3">
+              Restaurant Address
+            </h3>
+
+            <p
+              data-i18n="address_text"
+              class="text-gray-600 mb-6">
+              Near AIU Gate, Muak Lek, Saraburi, Thailand
+            </p>
+
+            <a
+              href="https://maps.app.goo.gl/nW8HfP1cqe2T34rD6?g_st=ac"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="directions_btn"
+              class="inline-block bg-red-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-800 transition">
+              Get Directions
+            </a>
+
+          </div>
+
+          <!-- PHONE CARD -->
+          <div class="bg-white rounded-xl shadow-sm p-8">
+
+            <div class="text-4xl mb-4" aria-hidden="true">
+              📞
+            </div>
+
+            <h3
+              data-i18n="phone_title"
+              class="text-xl font-bold mb-3">
+              Contact by Phone
+            </h3>
+
+            <p class="text-gray-600 mb-6">
+
+              <a
+                href="tel:+66852822565"
+                class="text-lg font-semibold hover:text-red-700">
+                085-282-2565
+              </a>
+
+            </p>
+
+            <a
+              href="tel:+66852822565"
+              data-i18n="call_btn"
+              class="inline-block bg-red-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-800 transition">
+              Call Now
+            </a>
+
+          </div>
+
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- 3. FOOTER -->
+  <!-- FOOTER -->
   <footer class="bg-gray-900 text-white text-center py-6 text-sm">
-    <p data-i18n="footer_text">IT363 Project – Front Gate Website © 2026</p>
+
+    <p data-i18n="footer_text">
+      IT363 Project – Front Gate Website © 2026
+    </p>
+
   </footer>
 
   <!-- JavaScript -->
