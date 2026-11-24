@@ -9,7 +9,7 @@ const retryBtn = document.getElementById("retry-btn");
 const langButtons = document.querySelectorAll("[data-lang]");
 
 let dishes = [];
-let currentLang = "en";
+let currentLang = "en"; 
 let currentQuery = "";
 let currentCategory = "all";
 let loadState = "loading";
